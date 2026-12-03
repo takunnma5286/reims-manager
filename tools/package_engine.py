@@ -206,6 +206,8 @@ def package_engine(args, lock):
     seeds += [library/'reims_vgpu_c.dll']
     # Vulkan is loaded dynamically, so the PE import table cannot discover it.
     seeds += [runtime/'vulkan-1.dll', args.sevenzip/'7z.exe', args.sevenzip/'7z.dll']
+    # MSYS2 SDL2 is sdl2-compat, which loads SDL3.dll at runtime (not in PE imports).
+    if (runtime/'SDL3.dll').exists(): seeds.append(runtime/'SDL3.dll')
     search = [library, qemu, args.sevenzip, runtime]
     if usb:
         dll, api, bsd, copying = usb
